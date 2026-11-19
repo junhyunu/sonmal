@@ -12,6 +12,9 @@ const Reply = z.object({
 const client = new Anthropic();
 
 export async function POST(request) {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return Response.json({ error: "서버에 AI 키가 아직 설정되지 않았어요. 관리자에게 알려 주세요." }, { status: 503 });
+  }
   let messages;
   try {
     messages = buildMessages(await request.json());
